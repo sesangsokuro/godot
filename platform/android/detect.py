@@ -193,11 +193,14 @@ def configure(env):
 
     if env["target"].startswith("release"):
         if env["optimize"] == "speed":  # optimize for speed (default)
-            env.Append(LINKFLAGS=["-O2"])
-            env.Append(CCFLAGS=["-O2", "-fomit-frame-pointer"])
+            # env.Append(LINKFLAGS=["-O2"])
+            # env.Append(CCFLAGS=["-O2", "-fomit-frame-pointer"])
+            env.Append(LINKFLAGS=["-Os", "-s"])
+            env.Append(CCFLAGS=["-Os", "-fomit-frame-pointer"])
         elif env["optimize"] == "size":  # optimize for size
             env.Append(CCFLAGS=["-Os"])
-            env.Append(LINKFLAGS=["-Os"])
+            # env.Append(LINKFLAGS=["-Os"])
+            env.Append(LINKFLAGS=["-Os", "-s"])
 
         env.Append(CPPDEFINES=["NDEBUG"])
         if can_vectorize:
